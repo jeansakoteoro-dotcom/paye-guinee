@@ -1,1 +1,122 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>PAYE-GUINÉE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fa;color:#172b40}
+header{background:#102b46;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#36d6a0}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#102b46,#176b79);color:white}
+.hero h1{font-size:35px;max-width:650px;line-height:1.2;margin-bottom:18px}
+.hero p{font-size:17px;line-height:1.7;max-width:580px;color:#e2edf4}
+.btn{display:inline-block;background:#20c997;color:#082c35;padding:14px 22px;border:0;border-radius:8px;text-decoration:none;font-weight:bold;cursor:pointer;margin-top:22px}
+section{padding:48px 7%}
+.section-title{text-align:center;font-size:27px;margin-bottom:12px}
+.subtitle{text-align:center;color:#68798b;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:24px;border-radius:12px;box-shadow:0 3px 15px #102b4610}
+.card h3{margin:12px 0;color:#12617a}
+.card p{line-height:1.6;color:#68798b}
+.icon{font-size:30px}
+.access{background:#e8f0f6}
+.access-card{background:white;border-radius:12px;padding:24px;text-align:center}
+.access-card button{width:100%;margin-top:15px;padding:12px;background:#102b46;color:white;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+.form-box{max-width:450px;margin:25px auto;background:white;padding:25px;border-radius:12px;box-shadow:0 3px 15px #102b4610}
+.form-box input{width:100%;padding:13px;margin:9px 0;border:1px solid #ccd6df;border-radius:7px}
+.form-box button{width:100%;padding:13px;background:#20a879;color:white;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+#login{display:none}
+footer{background:#102b46;color:white;text-align:center;padding:28px;line-height:2}
+.small{font-size:12px;color:#b8cbd7}
+@media(max-width:600px){
+header{padding:17px 5%}
+.hero{padding:48px 6%}
+.hero h1{font-size:29px}
+nav{gap:12px}
+nav a{font-size:12px}
+section{padding:38px 5%}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">PAYE-<span>GUINÉE</span></div>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#services">Services</a>
+<a href="#espaces">Espaces</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div id="accueil" class="hero">
+<h1>La gestion des salaires simplifiée en Guinée.</h1>
+<p>Gérez vos employés, calculez les salaires, organisez les périodes de paie et suivez les paiements de votre entreprise depuis votre téléphone.</p>
+<a href="#espaces" class="btn">Commencer maintenant</a>
+</div>
+
+<section id="services">
+<h2 class="section-title">Nos fonctionnalités</h2>
+<p class="subtitle">Une plateforme pour simplifier la gestion de votre personnel.</p>
+<div class="cards">
+<div class="card"><div class="icon">🏢</div><h3>Gestion des entreprises</h3><p>Enregistrez votre entreprise et gérez vos informations professionnelles.</p></div>
+<div class="card"><div class="icon">👨‍💼</div><h3>Gestion des employés</h3><p>Enregistrez vos travailleurs et consultez leurs informations.</p></div>
+<div class="card"><div class="icon">💰</div><h3>Gestion des salaires</h3><p>Préparez les salaires en francs guinéens.</p></div>
+<div class="card"><div class="icon">📊</div><h3>Historique de paie</h3><p>Consultez les périodes de paie et les opérations enregistrées.</p></div>
+<div class="card"><div class="icon">📱</div><h3>Mobile Money</h3><p>Préparation à l'intégration des paiements Mobile Money.</p></div>
+<div class="card"><div class="icon">🔐</div><h3>Sécurité</h3><p>Des accès distincts et une protection des données seront configurés.</p></div>
+</div>
+</section>
+
+<section id="espaces" class="access">
+<h2 class="section-title">Accéder à votre espace</h2>
+<p class="subtitle">Choisissez votre type de compte.</p>
+<div class="cards">
+<div class="access-card"><div class="icon">🏢</div><h3>Entreprise</h3><p>Gérer les employés et préparer les salaires.</p><button onclick="ouvrirConnexion('Entreprise')">Espace entreprise</button></div>
+<div class="access-card"><div class="icon">👤</div><h3>Employé</h3><p>Consulter son profil et son historique de paie.</p><button onclick="ouvrirConnexion('Employé')">Espace employé</button></div>
+<div class="access-card"><div class="icon">🛡️</div><h3>Administrateur</h3><p>Administrer la plateforme.</p><button onclick="ouvrirConnexion('Administrateur')">Espace administrateur</button></div>
+</div>
+</section>
+
+<section id="login">
+<div class="form-box">
+<h2 id="titreConnexion">Connexion</h2>
+<p>Cette interface sera connectée à Supabase.</p>
+<form onsubmit="event.preventDefault();alert('La connexion sécurisée sera activée à la prochaine étape.');">
+<input type="email" placeholder="Adresse e-mail" required>
+<input type="password" placeholder="Mot de passe" required>
+<button type="submit">Se connecter</button>
+</form>
+<button onclick="document.getElementById('login').style.display='none'" style="margin-top:12px;background:#68798b">Fermer</button>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">PAYE-GUINÉE</h2>
+<p class="subtitle">La solution numérique pour une gestion moderne de la paie en Guinée.</p>
+</section>
+
+<footer>
+<strong>PAYE-GUINÉE</strong><br>
+Gestion professionnelle des salaires.<br>
+Guinée | Devise : GNF<br>
+<span class="small">© 2026 PAYE-GUINÉE. Tous droits réservés.</span>
+</footer>
+
+<script>
+function ouvrirConnexion(role){
+document.getElementById('titreConnexion').textContent='Connexion - '+role;
+document.getElementById('login').style.display='block';
+document.getElementById('login').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
+
